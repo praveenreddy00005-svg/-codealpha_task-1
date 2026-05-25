@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect with Link</title>
+  
+  <meta name="description" content="A premium, lightning-fast URL shortener with glassmorphic design, custom aliases, QR code generation, and real-time click tracking.">
+  <meta name="keywords" content="url shortener, link shortener, custom alias, qr code, click analytics">
+  <meta name="author" content="AeroLink Team">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-mesh">
+    <div class="mesh-sphere sphere-1"></div>
+    <div class="mesh-sphere sphere-2"></div>
+    <div class="mesh-sphere sphere-3"></div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fa-solid fa-bolt logo-icon"></i>
+        <h1>connect with Link</h1>
+      </div>
+      <p class="tagline">Transform long, clunky links into clean & clear shotlink.</p>
+    </header>
+
+    <div class="content-grid">
+      <section class="card glass shortener-card">
+        <h2 class="card-title"><i class="fa-solid fa-link"></i> Create your shotlink</h2>
+        <form id="shorten-form" class="shorten-form">
+          
+          <div class="input-group">
+            <label for="long-url">Web URL</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-globe input-icon"></i>
+              <input 
+                type="url" 
+                id="long-url" 
+                placeholder="https://example.com/very/long/path/to/something" 
+                required
+              >
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="custom-code">
+              <span>Create an shot name <span class="optional-badge">Optional</span></span>
+            </label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-signature input-icon"></i>
+              <input 
+                type="text" 
+                id="custom-code" 
+                placeholder="eg: praveen.url"
+                pattern="^[a-zA-Z0-9_-]+$"
+                title="Only letters, numbers, underscores and hyphens allowed"
+                minlength="3"
+                maxlength="20"
+              >
+            </div>
+            <span class="input-hint">Letters, numbers, underscores (-), and hyphens (_) only (3-20 chars).</span>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            <span>Shorten Link</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div id="result-box" class="result-box hidden">
+          <div class="divider"></div>
+          <h3 class="result-title"><i class="fa-solid fa-sparkles"></i> Your Shortened Link</h3>
+          
+          <div class="result-details">
+            <div class="result-link-wrapper">
+              <input type="text" id="shortened-url" readonly>
+              <button id="copy-btn" class="btn btn-secondary btn-icon" title="Copy to clipboard">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <div class="qr-section">
+              <div class="qr-code-wrapper">
+                <img id="qr-code-img" src="" alt="QR Code">
+                <div class="qr-loading">
+                  <i class="fa-solid fa-circle-notch fa-spin"></i>
+                </div>
+              </div>
+              <div class="qr-info">
+                <h4>Scan QR Code for website</h4>
+                <p>Download or scan this QR code to visit your shortened destination instantly.</p>
+                <a id="qr-download-btn" href="#" target="_blank" download class="btn btn-tertiary">
+                  <i class="fa-solid fa-download"></i> Download QR
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card glass history-card">
+        <div class="card-header-row">
+          <h2 class="card-title"><i class="fa-solid fa-chart-line"></i> Your Links & History</h2>
+          <button id="refresh-btn" class="btn btn-tertiary btn-icon-only" title="Refresh Links">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+        </div>
+
+        <div class="history-content">
+          <div class="table-responsive">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Original URL</th>
+                  <th>Short Link</th>
+                  <th>Clicks</th>
+                  <th>Created on</th>
+                  <th>to copy</th>
+                </tr>
+              </thead>
+              <tbody id="history-list">
+                <tr class="empty-state-row">
+                  <td colspan="5">
+                    <div class="empty-state">
+                      <i class="fa-solid fa-folder-open empty-icon"></i>
+                      <p>No shortened links yet. Shorten a URL above to get started!</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Connect With Link. A task to CodeApha Intenship</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
